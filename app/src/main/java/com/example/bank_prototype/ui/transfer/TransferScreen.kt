@@ -12,6 +12,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.bank_prototype.data.Account
 
+/**
+ * Composable function for the Transfer Screen.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransferScreen(
@@ -63,6 +66,7 @@ fun TransferScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Dropdown for selecting the account to transfer from
             ExposedDropdownMenuBox(expanded = fromExpanded, onExpandedChange = { fromExpanded = !fromExpanded }) {
                 TextField(
                     value = fromAccount?.accountName ?: "",
@@ -87,6 +91,7 @@ fun TransferScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Dropdown for selecting the account to transfer to
             ExposedDropdownMenuBox(expanded = toExpanded, onExpandedChange = { toExpanded = !toExpanded }) {
                 TextField(
                     value = toAccount?.accountName ?: "",

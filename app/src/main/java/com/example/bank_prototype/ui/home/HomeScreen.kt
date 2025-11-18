@@ -12,6 +12,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.bank_prototype.data.Account
 
+/**
+ * Composable function for the Home Screen.
+ * This is the main screen of the app, displaying a summary of accounts and navigation options.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
@@ -22,8 +26,10 @@ fun HomeScreen(
     onContactUsClicked: () -> Unit,
     onSendMoneyClicked: () -> Unit
 ) {
+    // Scaffold provides the basic structure of the screen, including top and bottom app bars.
     Scaffold(
         topBar = {
+            // TopAppBar displays the title of the screen and main actions.
             TopAppBar(
                 title = { Text(text = "Welcome to CBA") },
                 actions = {
@@ -43,6 +49,7 @@ fun HomeScreen(
             )
         },
         bottomBar = {
+            // BottomAppBar provides access to secondary actions like 'Contact Us' and 'Logout'.
             BottomAppBar(
                 containerColor = MaterialTheme.colorScheme.primary
             ) {
@@ -61,6 +68,7 @@ fun HomeScreen(
             }
         }
     ) { paddingValues ->
+        // Main content of the screen, displaying the list of accounts.
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -75,6 +83,11 @@ fun HomeScreen(
     }
 }
 
+/**
+ * Composable function for a single account card.
+ * This card displays the account name and its current balance.
+ * It's clickable to navigate to the transaction details screen for the account.
+ */
 @Composable
 fun AccountCard(account: Account, onClick: () -> Unit) {
     Card(
@@ -94,7 +107,11 @@ fun AccountCard(account: Account, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(text = account.accountName, style = MaterialTheme.typography.titleLarge)
-            Text(text = "$${account.balance}", style = MaterialTheme.typography.titleLarge.copy(color = if (account.balance.toDouble() < 0) Color.Red else MaterialTheme.colorScheme.primary))
+            // Display the balance, colored red if it's negative (e.g., for credit cards).
+            Text(
+                text = "$${account.balance}",
+                style = MaterialTheme.typography.titleLarge.copy(color = if (account.balance.toDouble() < 0) Color.Red else MaterialTheme.colorScheme.primary)
+            )
         }
     }
 }

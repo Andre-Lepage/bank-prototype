@@ -10,11 +10,31 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 
+/**
+ * Composable function for the Login Screen.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LoginScreen(onLoginClicked: () -> Unit) {
+fun LoginScreen(
+    onLoginClicked: (String, String) -> Unit,
+    errorMessage: String?,
+    onClearErrorMessage: () -> Unit
+) {
     var email by remember { mutableStateOf("andre@cab.com") }
     var password by remember { mutableStateOf("password") }
+
+    if (errorMessage != null) {
+        AlertDialog(
+            onDismissRequest = onClearErrorMessage,
+            title = { Text("Login Error") },
+            text = { Text(errorMessage) },
+            confirmButton = {
+                Button(onClick = onClearErrorMessage) {
+                    Text("Dismiss")
+                }
+            }
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -57,8 +77,7 @@ fun LoginScreen(onLoginClicked: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Button(
-                onClick = onLoginClicked,
-                enabled = email == "andre@cab.com" && password == "password",
+                onClick = { onLoginClicked(email, password) },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = Color.White

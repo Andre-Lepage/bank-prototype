@@ -12,6 +12,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.bank_prototype.data.Account
 
+/**
+ * Composable function for the Send Money Screen.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SendMoneyScreen(
@@ -63,6 +66,7 @@ fun SendMoneyScreen(
                 .padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Dropdown for selecting the account to send money from
             ExposedDropdownMenuBox(expanded = fromExpanded, onExpandedChange = { fromExpanded = !fromExpanded }) {
                 TextField(
                     value = fromAccount?.accountName ?: "",

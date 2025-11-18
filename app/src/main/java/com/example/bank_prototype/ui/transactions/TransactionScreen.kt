@@ -13,6 +13,9 @@ import com.example.bank_prototype.data.Account
 import com.example.bank_prototype.data.AccountType
 import com.example.bank_prototype.data.Transaction
 
+/**
+ * Composable function for the Transaction Screen.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TransactionScreen(
@@ -82,6 +85,7 @@ fun TransactionScreen(
                 ) {
                     Text("Statements")
                 }
+                // Show the pay bill button only for the credit card account
                 if (account.accountType == AccountType.CREDIT_CARD) {
                     Spacer(modifier = Modifier.width(8.dp))
                     Button(
@@ -103,6 +107,9 @@ fun TransactionScreen(
     }
 }
 
+/**
+ * Composable function for a single transaction item.
+ */
 @Composable
 fun TransactionItem(transaction: Transaction) {
     Row(
